@@ -1,0 +1,19 @@
+# Attention versus momentum: Show HN, 23–29 November 2026
+
+## The most misleading launch
+
+I would point to [clockoli](https://github.com/clockoli/clockoli), a browser extension that tracks time spent on web pages and saves it to the user's own GitHub repository. It picked up 219 stars after its post. On that number alone it looks like a hit, and I don't think it is one.
+
+The stars came in a burst: 172 in the first two days, 43 over days 3 to 7, and only 4 from day 8 to day 16. Hacker News doesn't explain the burst. The post got 9 points and no comments, which works out to about 24 stars per point when the typical project got 2. Public data can't show where the stars came from, and I'm not claiming they were bought. No outsider opened an issue or a pull request. Forks followed the same shape, with 25 made in those first three days (I checked this one by hand).
+
+It isn't abandoned, since the code changed on 6 of the 16 days. My claim is narrower: the star count suggests people are adopting it, and nothing after the first few days shows that they are.
+
+## How I separate signal from noise
+
+Mostly by looking past the launch to what came after it, over the same 16 days for every project. I ask whether attention lasted, whether the code was still being worked on, and whether anyone outside the team opened an issue or pull request. A project needs all three to count as genuine momentum, and that is much harder to get by luck than a high star count.
+
+Some things only look like activity, so I take them out. Bots, AI accounts and team members don't count as outsiders. Posting twice doesn't add up points. Long-established projects are listed apart from new launches. Ratios built on tiny counts are damped, and a late spike earns nothing extra. Where there is too little to go on, I say so: 231 of the 353 projects are marked too early to tell, because a firmer label would be a guess.
+
+The numbers and verdicts all come from code. Claude describes each project and reads its comments but never produces a number, and code checks that any quote it gives really appears in those comments. The result is 28 projects with genuine momentum and 12 whose attention looks inflated or short-lived.
+
+I'd treat this with some caution. Only two to three weeks have passed, bought stars can't be detected directly, and the weights and cut-offs are my own judgement, not yet tested against outcomes. Next I would re-run it at 30 and 90 days and see which verdicts held.

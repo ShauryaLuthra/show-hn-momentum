@@ -1,0 +1,13 @@
+# Secrets: never upload
+.env
+
+# Local Python files
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Not for the public repository
+*.pdf
+BRIEF.md
+STUDY_NOTES.md
