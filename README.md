@@ -51,6 +51,7 @@ Tests: `.venv/bin/python -m unittest discover tests`
 | 5 | `src/signals.py` | computes momentum numbers |
 | 6 | `src/llm.py` | Claude describes each project and reads its discussion |
 | 7 | `src/rank.py` | score, verdict, confidence |
+| 7b | `src/llm.py` | Claude's second opinion: does the attention reflect real adoption? |
 | 8 | `src/report.py` | writes the ranked files |
 
 ## Assumptions and choices
@@ -76,7 +77,8 @@ Tests: `.venv/bin/python -m unittest discover tests`
 | Outsiders opening issues or pull requests | people actually trying it |
 | Other contributors | whether it depends on one person |
 | Forks, stars per HN point | whether attention turned into use |
-| Stars before launch, repository age | existing project or new launch |
+| Stars before launch, creation date, repository age | existing project or new launch |
+| Topics, description, problem solved | what it is |
 
 "Outsider" excludes the team (GitHub's OWNER, MEMBER, COLLABORATOR labels), bots and AI accounts.
 
@@ -118,14 +120,20 @@ post linked the repository itself; Medium with 10+ stars or a big launch; Low ot
 |---|---|---|
 | API calls, dates, link cleaning, de-duplication, matching repo to post | code | must be exact and repeatable |
 | Every number, score, verdict, confidence and verdict reason | code | must be exact and traceable |
-| Checking that quotes exist | code | catches invented text |
+| Checking that quotes and numbers were really given to the model | code | catches invented text and arithmetic |
 | What a project is, the problem it solves, its category | Claude | reading unstructured text |
 | Whether comments show real use, novelty or doubt | Claude | judgement |
+| Whether the attention reflects real adoption, in one sentence | Claude | judgement, from facts that code measured |
 
 - Model: `claude-haiku-5-5`, with a fixed JSON answer shape. It does not accept a temperature setting, so repeatability comes from saving its answers.
-- It is **never shown the numbers**, so its reading of the discussion is independent of them.
+- **Two separate calls per project.** The first (description, comment label) sees **no numbers**, so it is
+  independent of them. The second (adoption) sees the measured facts but **not the verdict or score**, and
+  cannot change either. It is told to copy numbers exactly; code blocks any number it was not given.
 - Project READMEs and comments are treated as material, not instructions. Even if one tried to steer it, the model cannot set a number or a score.
-- 349 calls cost about $0.12. One invented quote was removed.
+- 698 calls cost about $0.17. One invented quote was removed.
+- **Second opinion against the rules:** Claude called 16 of the 28 genuine projects real adoption, and none
+  of the 12 inflated or 231 too-early ones. It is stricter than the rules, which need only one outsider;
+  the genuine projects it doubts are the ones to check first.
 - In this run the comment tie-breaker changed **no** verdict: only 57 projects had discussion to judge, so the
   ranking is decided by code. The model's part is describing projects and labelling their discussion.
 - The code was written with help from Claude Code.
@@ -142,6 +150,7 @@ post linked the repository itself; Medium with 10+ stars or a big launch; Low ot
 
 - **Very short time since launch:** 231 repositories have too little data to judge.
 - **Bought stars** cannot be detected directly, since stargazer accounts are no longer listed.
+- Claude's adoption sentences come from a small model and were only spot-checked.
 - **Famous authors and companies** get attention regardless of the project.
 - **Monorepos:** activity may belong to other parts of the repository.
 - **Deleted repositories** cannot be measured.

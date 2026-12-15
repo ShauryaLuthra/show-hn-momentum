@@ -8,7 +8,8 @@ from src import rank
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "output"
 FIRST_COLUMNS = ["rank", "repo", "url", "verdict", "confidence", "score", "reason",
                  "claude_description", "claude_problem_solved", "claude_category",
-                 "claude_discussion_quality", "claude_evidence_quotes", "claude_rationale"]
+                 "claude_discussion_quality", "claude_evidence_quotes", "claude_rationale",
+                 "claude_adoption", "claude_assessment"]
 
 
 def cell(text):
@@ -34,13 +35,17 @@ def table_row(row):
     description = row.get("claude_description") or ("(gone)" if row["status"] != "ok" else "LLM unavailable")
     quotes = row.get("claude_evidence_quotes") or []
     why = row["reason"]
-    if row.get("claude_rationale"):
-        why += " *Claude's view:* " + row["claude_rationale"]
+    if row.get("claude_assessment"):
+        label = row["claude_adoption"].replace("_", " ")
+        why += f" **Claude on adoption ({label}):** {row['claude_assessment']}"
     if quotes:
         why += f' *A commenter:* "{quotes[0]}"'
     numbers = "-" if row["status"] != "ok" else (
         f"{row['stars_since_launch']} / {row['active_days_after_launch']} / {row['outside_people_after_launch']}")
-    return (f"| {row['rank']} | [{cell(row['repo'])}](https://github.com/{row['repo']}) | {cell(description)} "
+    what = cell(description)
+    if row.get("claude_problem_solved"):
+        what += "<br>*Solves:* " + cell(row["claude_problem_solved"])
+    return (f"| {row['rank']} | [{cell(row['repo'])}](https://github.com/{row['repo']}) | {what} "
             f"| {numbers} | {row['score']} | {row['verdict']} | {row['confidence']} | {cell(why)} |")
 
 
@@ -56,6 +61,7 @@ def write_markdown(ranked, data_as_of):
         f"{worst['points']} HN points. {worst['reason']}",
         "\n**Key numbers** = stars since launch / days (of 16) with code changes / outsiders who opened "
         "an issue or pull request. Ranked by verdict, then score (0-100). Full signals are in `ranked.csv`.",
+        "\n\"Claude on adoption\" is a second opinion from the measured facts. It does not set the verdict.",
         "\n\"Established project\" and \"Unavailable\" are listed last for completeness. They are not "
         "judged as new launches.",
         "\n| # | Repository | What it is | Key numbers | Score | Verdict | Confidence | Why |",

@@ -134,6 +134,8 @@ def compute(project, record):
     row.update(star_signals(project, info, data["star_weeks"], fetched_time))
     row.update(development_signals(project, data))
     row.update(engagement_signals(project, data))
+    row["repo_created_at"] = info["created_at"]
+    row["topics"] = ", ".join(info["topics"] or [])
     row["forks"] = info["forks_count"]
     row["stars_per_hn_point"] = round(row["stars_since_launch"] / max(project["points"], 1), 2)
     row["repo_age_at_launch_days"] = round((project["launch_time"] - to_time(info["created_at"])) / DAY, 1)
@@ -152,5 +154,5 @@ SIGNAL_COLUMNS = [
     "commits_after_launch", "commits_capped", "active_days_after_launch", "committers_after_launch",
     "outside_contributors", "outside_issues_after_launch", "outside_prs_after_launch",
     "outside_people_after_launch", "issues_capped", "forks", "stars_per_hn_point",
-    "repo_age_at_launch_days", "flag_new_repo", "flag_no_commits_after_launch",
+    "repo_created_at", "topics", "repo_age_at_launch_days", "flag_new_repo", "flag_no_commits_after_launch",
     "flag_single_contributor", "flag_burst"]

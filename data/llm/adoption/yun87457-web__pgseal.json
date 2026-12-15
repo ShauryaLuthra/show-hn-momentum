@@ -1,0 +1,1 @@
+{"model": "claude-haiku-5-5", "input_tokens": 927, "output_tokens": 78, "result": {"adoption": "not_enough_evidence", "assessment": "Only 1 Hacker News point, 2 new stars over 16 days, no forks, no outside issues or pull requests, and no comments; too little activity to judge adoption."}}

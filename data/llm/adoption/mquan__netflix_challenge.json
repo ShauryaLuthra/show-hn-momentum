@@ -1,0 +1,1 @@
+{"model": "claude-haiku-5-5", "input_tokens": 928, "output_tokens": 77, "result": {"adoption": "attention_only", "assessment": "Only one Hacker News point and one new star, with no commits, forks, issues, or outside contributors; the repository had almost no attention and shows no use, so interest is unlikely to last."}}

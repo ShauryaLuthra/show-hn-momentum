@@ -1,0 +1,1 @@
+{"model": "claude-haiku-5-5", "input_tokens": 951, "output_tokens": 102, "result": {"adoption": "attention_only", "assessment": "The repo is 3530 days old with 3094 prior stars and only 13 new stars over 16 days, 1 HN point, and just 2 outsider issues or PRs; no sustained outside use is shown, so the spike looks minor and unlikely to last."}}

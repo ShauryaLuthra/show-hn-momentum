@@ -112,6 +112,17 @@ def main():
     worst = rank.most_misleading(ranked)
     print(f"  most misleading: {worst['repo']} ({worst['points']} HN points)\n    {worst['reason']}")
 
+    print("\nSTEP 7b: Claude's second opinion on real adoption (changes no verdict)")
+    opinions, totals = llm.judge_adoption(ranked, discussions)
+    for row in ranked:
+        row.update(opinions.get(row["repo"], {}))
+    cost = totals["input_tokens"] / 1e6 * llm.PRICE_IN + totals["output_tokens"] / 1e6 * llm.PRICE_OUT
+    print(f"  projects answered:        {len(opinions)} of {len(measured)}  (about ${cost:.2f})")
+    print(f"  sentences removed (number not in the facts): {totals['rejected']}")
+    pairs = Counter((row["verdict"], row.get("claude_adoption")) for row in ranked if row["status"] == "ok")
+    for (verdict, adoption), number in sorted(pairs.items(), key=lambda p: (rank.ORDER.index(p[0][0]), -p[1])):
+        print(f"    {verdict:24s}{str(adoption):22s}{number:4d}")
+
     print("\nSTEP 8: write the files")
     report.write(ranked, max(r["fetched_at"] for r in records.values()))
     print("  saved: output/ranked.csv and output/ranked.md")

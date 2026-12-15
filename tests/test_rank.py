@@ -62,5 +62,12 @@ class TestQuotes(unittest.TestCase):
         self.assertEqual(llm.real_quotes(quotes, comments), ["I've been using this daily"])
 
 
+class TestNumberCheck(unittest.TestCase):
+    def test_a_number_claude_was_not_given_is_caught(self):
+        facts = "Stars: 1990. Days with code changes: 12"
+        self.assertEqual(llm.unsupported_numbers("1,990 stars over 12 days.", facts), set())
+        self.assertEqual(llm.unsupported_numbers("About 5000 users.", facts), {"5000"})
+
+
 if __name__ == "__main__":
     unittest.main()

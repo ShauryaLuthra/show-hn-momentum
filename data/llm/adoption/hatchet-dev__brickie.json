@@ -1,0 +1,1 @@
+{"model": "claude-haiku-5-5", "input_tokens": 1220, "output_tokens": 68, "result": {"adoption": "attention_only", "assessment": "It got 35 points and 73 stars in 16 days, but only one committer, zero outside issues or PRs, and attention decayed quickly after day 7."}}

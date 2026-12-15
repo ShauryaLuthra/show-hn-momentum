@@ -1,0 +1,1 @@
+{"model": "claude-haiku-5-5", "input_tokens": 1006, "output_tokens": 90, "result": {"adoption": "attention_only", "assessment": "Only 2 HN points and 30 new stars over 16 days, with zero code changes and one outsider issue or PR; the repo's 1854 prior stars predate the post, so the spike is modest and unlikely to last."}}
