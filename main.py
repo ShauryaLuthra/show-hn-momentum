@@ -1,5 +1,6 @@
 """Run the whole project:   python main.py
 Download everything again:  python main.py --refresh
+(Claude's saved answers are reused; delete data/llm/ to ask it again.)
 """
 import argparse
 from collections import Counter
@@ -12,7 +13,7 @@ from src import github, hn, llm, normalize, rank, report, signals
 def main():
     parser = argparse.ArgumentParser(description="Rank Show HN GitHub launches by momentum.")
     parser.add_argument("--refresh", action="store_true", help="download the data again")
-    parser.add_argument("--limit", type=int, help="only use the first N projects (quick test)")
+    parser.add_argument("--limit", type=int, help="quick test on N projects (overwrites output/ with just those)")
     args = parser.parse_args()
     load_dotenv()  # read the keys from .env
 
@@ -75,7 +76,7 @@ def main():
             ("10+ stars since launch", lambda r: r["stars_since_launch"] >= 10),
             ("still committed to after launch", lambda r: r["commits_after_launch"] > 0),
             ("worked on 3+ different days", lambda r: r["active_days_after_launch"] >= 3),
-            ("at least one outside contributor", lambda r: r["outside_contributors"] > 0),
+            ("has a second contributor", lambda r: r["outside_contributors"] > 0),
             ("outsider opened an issue or PR", lambda r: r["outside_people_after_launch"] > 0),
             ("flag: repo under 3 days old", lambda r: r["flag_new_repo"]),
             ("flag: over 80% of stars at launch", lambda r: r["flag_burst"])]:

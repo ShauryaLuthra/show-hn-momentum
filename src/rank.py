@@ -33,7 +33,7 @@ def helpers(row):
 def part_scores(row):
     """The four parts of the score, each from 0 to 1."""
     enough = row["stars_since_launch"] >= MIN_STARS
-    retention = min(row["retention"] or 0, 1.0) if enough else 0  # late spikes earn no extra
+    retention = min(row["retention"] or 0, 1.0) if enough else 0  # capped at 1 = "held steady"
     conversion = [scale(row["stars_per_hn_point"], 5) if enough else 0]
     if row["stars_before_launch"] < OLD_PROJECT:  # an old project's forks are history
         conversion.append(scale(row["forks"], 20))
@@ -85,10 +85,11 @@ def decide(row, discussion):
         return "Inflated / short-lived", False
     if not enough and not checks["outsiders"]:
         return "Too early to tell", False
-    if all(checks.values()) and not row["flag_spiky"] and not row["flag_burst"]:
+    spike = row["flag_spiky"] or row["flag_burst"]
+    if all(checks.values()) and not spike:
         return "Genuine momentum", False
     # Signals disagree. Only here may the comment quality tip the verdict.
-    if discussion == "substantive_adoption" and sum(checks.values()) == 2:
+    if discussion == "substantive_adoption" and sum(checks.values()) == 2 and not spike:
         return "Genuine momentum", True
     if (discussion in ("critical_or_sceptical", "novelty_or_curiosity")
             and high_attention(row) and sum(checks.values()) <= 1):
@@ -145,9 +146,8 @@ def rank(signal_rows, answers):
                        reason=reason(row, tipped, discussion))
             if established(row):
                 row.update(verdict="Established project", confidence="High",
-                           reason=f"Not a new launch: {row['repo_age_at_launch_days']:.0f} days old with "
-                                  f"{row['stars_before_launch']} stars before the post. "
-                                  + reason(row, False, discussion))
+                           reason=f"Not a new launch: the repository was {row['repo_age_at_launch_days']:.0f} "
+                                  f"days old. " + reason(row, False, discussion))
         ranked.append(row)
     ranked.sort(key=lambda r: (ORDER.index(r["verdict"]), -r["score"],
                                -(r.get("stars_since_launch") or 0), r["repo"]))

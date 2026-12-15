@@ -38,6 +38,10 @@ class TestVerdicts(unittest.TestCase):
         self.assertEqual(rank.decide(half, "no_discussion")[0], "Mixed")
         self.assertEqual(rank.decide(half, "substantive_adoption"), ("Genuine momentum", True))
 
+    def test_comments_cannot_override_a_spike_warning(self):
+        spiky = dict(STRONG, active_days_after_launch=1, flag_spiky=True)
+        self.assertEqual(rank.decide(spiky, "substantive_adoption")[0], "Mixed")
+
     def test_more_after_launch_means_a_higher_score(self):
         score = lambda row: sum(rank.WEIGHTS[k] * v for k, v in rank.part_scores(row).items())
         self.assertGreater(score(STRONG), score(NOTHING))

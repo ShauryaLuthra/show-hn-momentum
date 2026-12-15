@@ -110,6 +110,7 @@ def engagement_signals(project, data):
                and (i["who"] or "").lower() not in (owner, main_author)
                and is_person(i["who"], i["type"])]
     return {
+        # everyone besides one author, so a co-author is counted here too
         "outside_contributors": humans - 1,
         "outside_issues_after_launch": sum(not i["is_pr"] for i in outside),
         "outside_prs_after_launch": sum(i["is_pr"] for i in outside),

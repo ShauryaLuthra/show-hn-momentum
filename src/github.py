@@ -162,6 +162,7 @@ def fetch_repo(session, repo, launch_time):
     commits, commits_capped = get_list(session, f"{base}/commits",
                                        {"since": since, "until": until, "per_page": 100})
     people, people_capped = get_list(session, f"{base}/contributors", {"per_page": 100, "anon": 1})
+    # GitHub lists newest first, so past 500 the oldest are missed (marked as capped).
     issues, issues_capped = get_list(session, f"{base}/issues",
                                      {"state": "all", "since": since, "per_page": 100})
 

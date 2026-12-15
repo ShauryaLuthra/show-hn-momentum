@@ -105,8 +105,8 @@ being **built** (commits on 3+ days), and did **outsiders** open an issue or pul
 |---|---|
 | Inflated / short-lived | did not last, no outsiders, and either a big launch (20+ points or 30+ launch-day stars) or 10+ stars with no continued building |
 | Too early to tell | under 10 stars and no outsiders |
-| Genuine momentum | all three yes, and no spike warning |
-| Mixed | everything else. Only here can the comments tip it: real use turns a 2-of-3 into Genuine; novelty or doubt on a big launch with at most 1 of 3 turns it into Inflated |
+| Genuine momentum | all three yes (or 2 of 3 plus real use in the comments), and no spike warning |
+| Mixed | everything else. Only here can the comments tip it: real use turns a 2-of-3 with no spike into Genuine; novelty or doubt on a big launch with at most 1 of 3 turns it into Inflated |
 | Established project | older than 180 days with 100+ stars before the post |
 
 **Confidence:** High when there is plenty of data (50+ stars or points), the three answers agree and the
@@ -134,7 +134,8 @@ post linked the repository itself; Medium with 10+ stars or a big launch; Low ot
 
 - One GitHub request at a time; waits when GitHub's rate-limit headers say so. A full run is about 1,600 of the 5,000 hourly requests.
 - Failed requests are retried. Deleted or private repositories are marked "unavailable"; renamed ones are followed.
-- Very busy repositories are capped at 500 commits or issues.
+- Very busy repositories are capped at 500 commits or issues. Issues are listed newest first, so for the
+  7 capped ones the outsider count may be low. All 7 already have outsiders, so no verdict depends on it.
 - Only the fields used are saved from GitHub, and email addresses are removed.
 
 ## Limitations
